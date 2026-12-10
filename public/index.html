@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda de reuniones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Agendar reunión</h1>
+      <form id="form" novalidate>
+        <label>Título <input name="title" maxlength="100" required placeholder="Revisión de proyecto"></label>
+        <label>Invitado (nombre o correo) <input name="guest" maxlength="120" required placeholder="ana@empresa.com"></label>
+        <div class="row">
+          <label>Fecha <input type="date" name="date" required></label>
+          <label>Hora <input type="time" name="time" required step="300"></label>
+        </div>
+        <fieldset>
+          <legend>Duración</legend>
+          <label class="opt"><input type="radio" name="duration" value="30" checked> 30 min</label>
+          <label class="opt"><input type="radio" name="duration" value="60"> 60 min</label>
+        </fieldset>
+        <p id="msg" role="alert" hidden></p>
+        <button type="submit">Agendar reunión</button>
+      </form>
+    </section>
+
+    <section class="list">
+      <h2>Próximas reuniones</h2>
+      <ul id="meetings"></ul>
+      <p id="empty" hidden>No tienes reuniones próximas. Completa el formulario para agendar la primera.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
